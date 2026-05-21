@@ -1,0 +1,130 @@
+<% layout("layouts/boilerplate") %>
+
+<style>
+    #filters {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 20px;
+        margin-bottom: 20px;
+        scrollbar-width: none;
+    }
+    #filters::-webkit-scrollbar { display: none; }
+    .filters-list {
+        display: flex;
+        gap: 25px;
+        overflow-x: auto;
+    }
+    .filter {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 16px;
+        cursor: pointer;
+        white-space: nowrap;
+        font-size: 13px;
+        color: #666;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s;
+        min-width: fit-content;
+    }
+    .filter:hover {
+        border-bottom: 2px solid black;
+        color: black;
+    }
+    .filter i { font-size: 22px; }
+    .listing-card img {
+        height: 220px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+    .listing-card {
+        border: none !important;
+        background: transparent;
+    }
+    .listing-card .card-body { padding: 8px 2px; }
+    .listing-card .card-title {
+        font-size: 15px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .listing-card .card-text {
+        font-size: 14px;
+        color: #444;
+    }
+    .gst-label {
+        display: none;
+        font-size: 13px;
+        color: #717171;
+    }
+</style>
+
+<!-- FILTERS + TOGGLE -->
+<div id="filters">
+    <div class="filters-list">
+        <div class="filter"><i class="fa-solid fa-fire"></i>Trending</div>
+        <div class="filter"><i class="fa-solid fa-mountain"></i>Mountains</div>
+        <div class="filter"><i class="fa-solid fa-umbrella-beach"></i>Beach</div>
+        <div class="filter"><i class="fa-solid fa-city"></i>Cities</div>
+        <div class="filter"><i class="fa-solid fa-tree"></i>Cabins</div>
+        <div class="filter"><i class="fa-solid fa-campground"></i>Camping</div>
+        <div class="filter"><i class="fa-solid fa-igloo"></i>Arctic</div>
+        <div class="filter"><i class="fa-solid fa-water"></i>Lakes</div>
+        <div class="filter"><i class="fa-solid fa-swimming-pool"></i>Pools</div>
+        <div class="filter"><i class="fa-solid fa-landmark"></i>Castles</div>
+        <div class="filter"><i class="fa-solid fa-sailboat"></i>Boats</div>
+        <div class="filter"><i class="fa-solid fa-sun"></i>Tropical</div>
+    </div>
+
+    <!-- TOGGLE RIGHT SIDE -->
+<div class="ms-4 mb-0" style="white-space:nowrap; border: 1px solid #ddd; border-radius: 12px; padding: 8px 16px; display:flex; align-items:center; gap:10px;">
+    <label for="taxToggle" style="font-size:14px; cursor:pointer; margin:0;">Display total after taxes</label>
+    <div class="form-check form-switch mb-0">
+        <input class="form-check-input" type="checkbox" role="switch" id="taxToggle">
+    </div>
+</div>
+</div>
+
+<!-- LISTINGS GRID -->
+<div class="container-fluid px-4">
+    <div class="row row-cols-xl-5 row-cols-lg-4 row-cols-md-3 row-cols-sm-2 row-cols-1 g-4">
+        <% for(let listing of allListings) { %>
+        <div class="col">
+            <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+                <div class="card listing-card">
+                    <img 
+                        src="<%= typeof listing.image === 'string' ? listing.image : (listing.image && listing.image.url ? listing.image.url : 'https://via.placeholder.com/300') %>" 
+                        class="card-img-top"
+                        alt="listing image"
+                    />
+                    <div class="card-body">
+                        <h5 class="card-title"><%= listing.title %></h5>
+                        <p class="card-text">
+                            <b>₹ <%= listing.price.toLocaleString("en-IN") %></b> / night
+                            <span class="gst-label">+18% GST</span>
+                            
+                        </p>
+                        <p class="card-text text-muted" 
+                        style="font-size:13px;"><%= listing.location %>, <%= listing.country %></p>
+                    </div>
+                </div>
+            </a>
+        </div>
+        <% } %>
+    </div>
+</div>
+
+<!-- GST TOGGLE SCRIPT -->
+<script>
+    const taxToggle = document.getElementById("taxToggle");
+    const gstLabels = document.querySelectorAll(".gst-label");
+
+    taxToggle.addEventListener("change", () => {
+        gstLabels.forEach(label => {
+            label.style.display = taxToggle.checked ? "inline" : "none";
+        });
+    });
+</script>

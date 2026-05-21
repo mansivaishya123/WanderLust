@@ -1,0 +1,20 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="row mt-4">
+    <div class="col-6 offset-3">
+        <div class="alert alert-danger text-center shadow-sm" role="alert">
+            
+            <h4 class="alert-heading">⚠️ Error Occurred</h4>
+            
+            <p>
+                <%= err ? err.message : "Something went wrong!" %>
+            </p>
+
+            <hr>
+
+            <a href="/" class="btn btn-dark btn-sm">Go Home</a>
+
+        </div>
+    </div>
+</div>
+
